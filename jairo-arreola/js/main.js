@@ -1,0 +1,4 @@
+document.querySelectorAll('[data-menu]').forEach(function(b){b.addEventListener('click',function(){var n=document.getElementById(b.getAttribute('data-menu'));var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
+document.querySelectorAll('form[data-demo]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var s=f.querySelector('[role=status]');s.textContent='This is a demo form, so nothing was sent. On the live site, requests go straight to '+f.getAttribute('data-demo')+'.';})});
+
+var C=document.querySelector('.c');if(C){var g=function(i){return document.getElementById(i)},f=function(n){return '$'+Math.round(n).toLocaleString('en-US')},u=function(){var p=+g('pr').value,d=+g('dn').value,r=+g('rt').value,l=p*(1-d/100),m=r/1200,k=Math.pow(1+m,360);g('po').textContent=f(p);g('do').textContent=d+'% ('+f(p*d/100)+')';g('ro').textContent=r+'%';g('mo').textContent=f(l*m*k/(k-1))};C.addEventListener('input',u);u()}
